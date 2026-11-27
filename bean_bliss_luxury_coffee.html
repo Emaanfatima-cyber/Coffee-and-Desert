@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bean & Bliss - Coffee & Desserts | Luxury Cafe</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0A0A0A',
+                            dark: '#121212',
+                            card: '#1A1A1A',
+                            cardHover: '#222222',
+                            brown: '#3D2314',
+                            gold: '#D4AF37',
+                            amber: '#E6A15C',
+                            goldLight: '#F3E5AB',
+                            goldMuted: 'rgba(212, 175, 55, 0.25)',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        cursive: ['"Great Vibes"', 'cursive']
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 25px rgba(212, 175, 55, 0.2)',
+                        'gold-glow-lg': '0 0 40px rgba(212, 175, 55, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Custom scrollbars and styling tweaks */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3D2314;
+            border-radius: 4px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+        
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF1C5 0%, #D4AF37 50%, #E6A15C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-border-glow {
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.4s ease;
+        }
+
+        .gold-border-glow:hover {
+            border-color: rgba(212, 175, 55, 0.7);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+        }
+
+        .glass-panel {
+            background: rgba(26, 26, 26, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="bg-brand-black text-gray-200 font-sans antialiased overflow-x-hidden selection:bg-brand-gold selection:text-black">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-gradient-to-r from-brand-brown via-black to-brand-brown border-b border-brand-gold/20 py-2 px-4 text-center text-xs sm:text-sm text-brand-goldLight font-medium flex items-center justify-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+        <span>Welcome to Bean & Bliss! Free Artisan Pastry with any Grand Beverage order today.</span>
+        <span class="hidden md:inline text-brand-gold">| Code: <strong>BLISSFUL2026</strong></span>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-brand-goldMuted transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-gold to-brand-brown flex items-center justify-center text-brand-black text-xl shadow-gold-glow group-hover:scale-105 transition-transform duration-300">
+                    <i class="fa-solid me-0 fa-mug-hot"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-white group-hover:text-brand-gold transition-colors">Bean & Bliss</span>
+                    <span class="text-[9px] tracking-[0.25em] text-brand-gold uppercase font-semibold">Coffee & Desserts</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm tracking-wide">
+                <a href="#home" class="text-brand-gold font-semibold transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-brand-gold">Home</a>
+                <a href="#menu" class="hover:text-brand-gold text-gray-300 transition-colors py-1">Menu</a>
+                <a href="#about" class="hover:text-brand-gold text-gray-300 transition-colors py-1">About Us</a>
+                <a href="#gallery" class="hover:text-brand-gold text-gray-300 transition-colors py-1">Gallery</a>
+                <a href="#why-us" class="hover:text-brand-gold text-gray-300 transition-colors py-1">Experience</a>
+                <a href="#contact" class="hover:text-brand-gold text-gray-300 transition-colors py-1">Contact</a>
+            </nav>
+
+            <!-- Navigation Controls Right -->
+            <div class="flex items-center gap-4 sm:gap-6">
+                <!-- Search Button -->
+                <button id="search-btn" class="w-10 h-10 rounded-full bg-brand-card hover:bg-brand-cardHover border border-brand-gold/30 text-gray-300 hover:text-brand-gold flex items-center justify-center transition-all hover:border-brand-gold" title="Search Menu">
+                    <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                </button>
+
+                <!-- Cart Button -->
+                <button id="cart-btn" class="relative w-10 h-10 rounded-full bg-brand-card hover:bg-brand-cardHover border border-brand-gold/30 text-gray-300 hover:text-brand-gold flex items-center justify-center transition-all hover:border-brand-gold" title="Shopping Cart">
+                    <i class="fa-solid fa-bag-shopping text-base"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-gradient-to-r from-brand-gold to-brand-amber text-brand-black text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md">2</span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden w-10 h-10 rounded-full bg-brand-card border border-brand-gold/30 text-gray-300 hover:text-brand-gold flex items-center justify-center" title="Toggle Menu">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Drawer Overlay -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-brand-goldMuted bg-brand-dark/95 backdrop-blur-xl px-6 py-6 space-y-4">
+            <a href="#home" class="block text-brand-gold font-semibold py-2">Home</a>
+            <a href="#menu" class="block text-gray-300 hover:text-brand-gold py-2">Our Menu</a>
+            <a href="#about" class="block text-gray-300 hover:text-brand-gold py-2">Our Story</a>
+            <a href="#gallery" class="block text-gray-300 hover:text-brand-gold py-2">Gallery</a>
+            <a href="#why-us" class="block text-gray-300 hover:text-brand-gold py-2">Why Choose Us</a>
+            <a href="#contact" class="block text-gray-300 hover:text-brand-gold py-2">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- SEARCH MODAL -->
+    <div id="search-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-2xl rounded-2xl p-6 sm:p-8 relative border border-brand-gold/40 shadow-gold-glow-lg">
+            <button id="close-search" class="absolute top-4 right-4 text-gray-400 hover:text-brand-gold text-xl w-8 h-8 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="font-serif text-2xl text-white mb-4">Search <span class="gold-gradient-text">Bean & Bliss</span> Menu</h3>
+            <div class="relative">
+                <input type="text" id="search-input" placeholder="Type cappuccino, lava cake, croissant..." class="w-full bg-brand-black/90 border border-brand-gold/30 rounded-xl py-3.5 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-brand-gold transition-all">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-brand-gold"></i>
+            </div>
+            <div id="search-results" class="mt-4 max-h-60 overflow-y-auto space-y-2 divide-y divide-brand-gold/10">
+                <p class="text-gray-400 text-sm py-4 text-center">Start typing to search delicious coffee brews and desserts...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative min-h-[calc(100vh-80px)] flex items-center justify-center py-16 lg:py-24 overflow-hidden">
+        <!-- Background Image with Dark Vignette Gradient -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=2000&auto=format&fit=crop" alt="Coffee Pour Background" class="w-full h-full object-cover opacity-25 scale-105 transition-transform duration-10000 hover:scale-100">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/80 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-black via-transparent to-brand-black"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Hero Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel border border-brand-gold/30">
+                        <i class="fa-solid fa-gem text-brand-gold text-xs"></i>
+                        <span class="text-xs sm:text-sm font-semibold tracking-wider text-brand-goldLight uppercase">Premium Coffee & Artisanal Bakery</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold leading-tight tracking-tight text-white">
+                        Good Coffee <br class="hidden sm:inline">
+                        <span class="gold-gradient-text italic font-normal">Better Days</span>
+                    </h1>
+
+                    <p class="font-cursive text-2xl sm:text-3xl text-brand-amber font-medium">
+                        "Coffee Makes Everything Better"
+                    </p>
+
+                    <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+                        Rich flavors, handcrafted with passion. Pair your coffee with our signature desserts and make every moment truly special. Experience perfection brewed in every single cup.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-gold to-brand-amber text-brand-black font-bold text-sm tracking-wider uppercase hover:shadow-gold-glow-lg hover:scale-105 transition-all duration-300 flex items-center justify-center gap-3">
+                            <span>Explore Menu</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <button id="hero-story-btn" class="w-full sm:w-auto px-8 py-4 rounded-xl border border-brand-gold/40 text-white hover:text-brand-gold hover:border-brand-gold font-semibold text-sm tracking-wider uppercase bg-brand-card/50 hover:bg-brand-card transition-all flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-circle-play text-brand-gold text-base"></i>
+                            <span>Watch Story</span>
+                        </button>
+                    </div>
+
+                    <!-- Features Bar Badge Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-8 border-t border-brand-gold/15">
+                        <div class="glass-panel p-3 rounded-xl border border-brand-gold/20 flex flex-col items-center lg:items-start text-center lg:text-left">
+                            <i class="fa-solid fa-mug-saucer text-brand-gold text-xl mb-1.5"></i>
+                            <span class="text-xs font-semibold text-white">Freshly Brewed</span>
+                            <span class="text-[10px] text-gray-400">100% Arabica</span>
+                        </div>
+                        <div class="glass-panel p-3 rounded-xl border border-brand-gold/20 flex flex-col items-center lg:items-start text-center lg:text-left">
+                            <i class="fa-solid fa-cake-candles text-brand-gold text-xl mb-1.5"></i>
+                            <span class="text-xs font-semibold text-white">Homemade</span>
+                            <span class="text-[10px] text-gray-400">Baked Daily</span>
+                        </div>
+                        <div class="glass-panel p-3 rounded-xl border border-brand-gold/20 flex flex-col items-center lg:items-start text-center lg:text-left">
+                            <i class="fa-solid fa-couch text-brand-gold text-xl mb-1.5"></i>
+                            <span class="text-xs font-semibold text-white">Cozy Ambiance</span>
+                            <span class="text-[10px] text-gray-400">Luxury Lounge</span>
+                        </div>
+                        <div class="glass-panel p-3 rounded-xl border border-brand-gold/20 flex flex-col items-center lg:items-start text-center lg:text-left">
+                            <i class="fa-solid fa-award text-brand-gold text-xl mb-1.5"></i>
+                            <span class="text-xs font-semibold text-white">Premium Quality</span>
+                            <span class="text-[10px] text-gray-400">Master Baristas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Image Display -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="relative w-full max-w-md aspect-square rounded-3xl overflow-hidden border-2 border-brand-gold/30 shadow-gold-glow-lg group">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1000&auto=format&fit=crop" alt="Signature Dark Coffee" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-transparent opacity-80"></div>
+                        
+                        <!-- Floating Highlight Card -->
+                        <div class="absolute bottom-6 left-6 right-6 glass-panel p-4 rounded-2xl border border-brand-gold/40 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl overflow-hidden border border-brand-gold/30">
+                                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=300&auto=format&fit=crop" alt="Chocolate Lava Cake" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-serif font-bold text-sm">Chocolate Lava Cake</h4>
+                                    <p class="text-brand-gold text-xs font-semibold">$6.50 <span class="text-[10px] text-gray-400 font-normal">| Chef Special</span></p>
+                                </div>
+                            </div>
+                            <button onclick="addToCart('Chocolate Lava Cake', 6.50, 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=300&auto=format&fit=crop')" class="w-9 h-9 rounded-full bg-brand-gold hover:bg-brand-amber text-brand-black flex items-center justify-center font-bold text-sm transition-all shadow-md">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR STORY / ABOUT US SECTION -->
+    <section id="about" class="py-20 bg-brand-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left Visual Stack -->
+                <div class="relative">
+                    <div class="relative rounded-3xl overflow-hidden border border-brand-gold/30 shadow-2xl group">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1000&auto=format&fit=crop" alt="Cozy Cafe Exterior" class="w-full h-[450px] object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-brand-black/30"></div>
+                    </div>
+                    <!-- Overlay Glass Badge -->
+                    <div class="absolute -bottom-8 -right-4 sm:right-6 glass-panel p-6 rounded-2xl border border-brand-gold/40 shadow-gold-glow max-w-xs hidden sm:block">
+                        <div class="flex items-center gap-4">
+                            <div class="text-3xl text-brand-gold"><i class="fa-solid fa-heart-pulse"></i></div>
+                            <div>
+                                <div class="text-xl font-bold font-serif text-white">Crafted With Love</div>
+                                <div class="text-xs text-gray-300">Every cup brewed to perfection since 2021.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Copy & Stats -->
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <span class="text-brand-gold text-xs font-semibold tracking-widest uppercase">About Bean & Bliss</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white">
+                            Our Story <br><span class="gold-gradient-text">More Than Just Coffee</span>
+                        </h2>
+                    </div>
+
+                    <p class="text-gray-300 text-sm sm:text-base leading-relaxed font-light">
+                        Bean & Bliss was born from a simple love for great coffee and delicious, decadent desserts. We believe that every cup tells a story and every dessert creates a moment of pure happiness. From single-origin Arabica beans to Belgian chocolate creations, quality is our absolute ritual.
+                    </p>
+
+                    <!-- Stats Counter Grid -->
+                    <div class="grid grid-cols-2 gap-4 py-4">
+                        <div class="bg-brand-card p-5 rounded-2xl border border-brand-gold/20 text-center hover:border-brand-gold/50 transition-all">
+                            <div class="font-serif text-3xl sm:text-4xl font-bold text-brand-gold">5+</div>
+                            <div class="text-xs text-gray-300 uppercase tracking-wider mt-1 font-medium">Years of Experience</div>
+                        </div>
+                        <div class="bg-brand-card p-5 rounded-2xl border border-brand-gold/20 text-center hover:border-brand-gold/50 transition-all">
+                            <div class="font-serif text-3xl sm:text-4xl font-bold text-brand-gold">10K+</div>
+                            <div class="text-xs text-gray-300 uppercase tracking-wider mt-1 font-medium">Happy Customers</div>
+                        </div>
+                        <div class="bg-brand-card p-5 rounded-2xl border border-brand-gold/20 text-center hover:border-brand-gold/50 transition-all">
+                            <div class="font-serif text-3xl sm:text-4xl font-bold text-brand-gold">50+</div>
+                            <div class="text-xs text-gray-300 uppercase tracking-wider mt-1 font-medium">Dessert Varieties</div>
+                        </div>
+                        <div class="bg-brand-card p-5 rounded-2xl border border-brand-gold/20 text-center hover:border-brand-gold/50 transition-all">
+                            <div class="font-serif text-3xl sm:text-4xl font-bold text-brand-gold">100%</div>
+                            <div class="text-xs text-gray-300 uppercase tracking-wider mt-1 font-medium">Quality Ingredients</div>
+                        </div>
+                    </div>
+
+                    <!-- Values Sub Grid -->
+                    <div class="pt-2">
+                        <h4 class="text-white font-serif text-lg font-semibold mb-3">Our Core Pillars</h4>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div class="glass-panel p-3 rounded-xl border border-brand-gold/15">
+                                <i class="fa-solid fa-leaf text-brand-gold text-lg mb-1"></i>
+                                <div class="text-xs font-semibold text-white">Quality</div>
+                                <div class="text-[10px] text-gray-400">Zero compromises</div>
+                            </div>
+                            <div class="glass-panel p-3 rounded-xl border border-brand-gold/15">
+                                <i class="fa-solid fa-fire text-brand-gold text-lg mb-1"></i>
+                                <div class="text-xs font-semibold text-white">Passion</div>
+                                <div class="text-[10px] text-gray-400">Artisan craft</div>
+                            </div>
+                            <div class="glass-panel p-3 rounded-xl border border-brand-gold/15">
+                                <i class="fa-solid fa-users text-brand-gold text-lg mb-1"></i>
+                                <div class="text-xs font-semibold text-white">Community</div>
+                                <div class="text-[10px] text-gray-400">Warm & welcoming</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE MENU SECTION -->
+    <section id="menu" class="py-20 bg-brand-black relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-brand-gold text-xs font-semibold tracking-widest uppercase">Our Menu</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-1">Coffee & <span class="gold-gradient-text">Desserts</span></h2>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex flex-wrap gap-2 bg-brand-card p-1.5 rounded-xl border border-brand-gold/20">
+                    <button onclick="filterMenu('all')" class="menu-tab active bg-brand-gold text-brand-black font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-lg transition-all">All Items</button>
+                    <button onclick="filterMenu('coffee')" class="menu-tab text-gray-300 hover:text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-lg transition-all">Coffee</button>
+                    <button onclick="filterMenu('desserts')" class="menu-tab text-gray-300 hover:text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-lg transition-all">Desserts</button>
+                    <button onclick="filterMenu('specials')" class="menu-tab text-gray-300 hover:text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-lg transition-all">Specials</button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Product Card 1 -->
+                <div class="product-card coffee bg-brand-card rounded-2xl overflow-hidden border border-brand-gold/20 hover:border-brand-gold/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-gold-glow group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 overflow-hidden bg-brand-dark">
+                            <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?q=80&w=600&auto=format&fit=crop" alt="Cappuccino" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent opacity-80"></div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-serif text-lg font-bold text-white">Cappuccino</h3>
+                                <span class="text-brand-gold font-bold text-base">$4.50</span>
+                            </div>
+                            <p class="text-gray-400 text-xs line-clamp-2 mb-4">Rich espresso topped with steamed milk foam and sprinkled cocoa powder.</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0">
+                        <button onclick="addToCart('Cappuccino', 4.50, 'https://images.unsplash.com/photo-1534778101976-62847782c213?q=80&w=600&auto=format&fit=crop')" class="w-full py-2.5 rounded-xl border border-brand-gold/40 text-brand-gold hover:bg-brand-gold hover:text-brand-black font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="product-card coffee bg-brand-card rounded-2xl overflow-hidden border border-brand-gold/20 hover:border-brand-gold/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-gold-glow group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 overflow-hidden bg-brand-dark">
+                            <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?q=80&w=600&auto=format&fit=crop" alt="Latte" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent opacity-80"></div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-serif text-lg font-bold text-white">Latte</h3>
+                                <span class="text-brand-gold font-bold text-base">$4.00</span>
+                            </div>
+                            <p class="text-gray-400 text-xs line-clamp-2 mb-4">Smooth espresso blended with silky steamed milk and subtle vanilla note.</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0">
+                        <button onclick="addToCart('Latte', 4.00, 'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?q=80&w=600&auto=format&fit=crop')" class="w-full py-2.5 rounded-xl border border-brand-gold/40 text-brand-gold hover:bg-brand-gold hover:text-brand-black font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 (Best Seller Dessert / Special) -->
+                <div class="product-card desserts specials bg-brand-card rounded-2xl overflow-hidden border border-brand-gold/20 hover:border-brand-gold/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-gold-glow group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 overflow-hidden bg-brand-dark">
+                            <span class="absolute top-3 left-3 bg-gradient-to-r from-brand-gold to-brand-amber text-brand-black font-bold text-[10px] tracking-widest uppercase px-3 py-1 rounded-full z-10 shadow-md">Best Seller</span>
+                            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop" alt="Chocolate Lava Cake" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent opacity-80"></div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-serif text-lg font-bold text-white">Chocolate Lava Cake</h3>
+                                <span class="text-brand-gold font-bold text-base">$6.50</span>
+                            </div>
+                            <p class="text-gray-400 text-xs line-clamp-2 mb-4">Warm molten dark Belgian chocolate center served with Madagascar vanilla cream.</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0">
+                        <button onclick="addToCart('Chocolate Lava Cake', 6.50, 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop')" class="w-full py-2.5 rounded-xl border border-brand-gold/40 text-brand-gold hover:bg-brand-gold hover:text-brand-black font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="product-card coffee specials bg-brand-card rounded-2xl overflow-hidden border border-brand-gold/20 hover:border-brand-gold/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-gold-glow group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 overflow-hidden bg-brand-dark">
+                            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=600&auto=format&fit=crop" alt="Caramel Frappé" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent opacity-80"></div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-serif text-lg font-bold text-white">Caramel Frappé</h3>
+                                <span class="text-brand-gold font-bold text-base">$5.50</span>
+                            </div>
+                            <p class="text-gray-400 text-xs line-clamp-2 mb-4">Blended iced coffee with rich caramel drizzle and whipped cream crown.</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0">
+                        <button onclick="addToCart('Caramel Frappé', 5.50, 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=600&auto=format&fit=crop')" class="w-full py-2.5 rounded-xl border border-brand-gold/40 text-brand-gold hover:bg-brand-gold hover:text-brand-black font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Additional Menu Items for depth -->
+                <div class="product-card coffee bg-brand-card rounded-2xl overflow-hidden border border-brand-gold/20 hover:border-brand-gold/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-gold-glow group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 overflow-hidden bg-brand-dark">
+                            <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?q=80&w=600&auto=format&fit=crop" alt="Espresso Supreme" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent opacity-80"></div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-serif text-lg font-bold text-white">Espresso Supreme</h3>
+                                <span class="text-brand-gold font-bold text-base">$3.50</span>
+                            </div>
+                            <p class="text-gray-400 text-xs line-clamp-2 mb-4">Double shot of intense single-origin Ethiopian roasted coffee bean shot.</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0">
+                        <button onclick="addToCart('Espresso Supreme', 3.50, 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?q=80&w=600&auto=format&fit=crop')" class="w-full py-2.5 rounded-xl border border-brand-gold/40 text-brand-gold hover:bg-brand-gold hover:text-brand-black font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card coffee bg-brand-card rounded-2xl overflow-hidden border border-brand-gold/20 hover:border-brand-gold/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-gold-glow group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 overflow-hidden bg-brand-dark">
+                            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=600&auto=format&fit=crop" alt="Iced Hazelnut Macchiato" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent opacity-80"></div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-serif text-lg font-bold text-white">Iced Hazelnut Macchiato</h3>
+                                <span class="text-brand-gold font-bold text-base">$5.00</span>
+                            </div>
+                            <p class="text-gray-400 text-xs line-clamp-2 mb-4">Chilled espresso over cold milk, layered with toasted hazelnut syrup.</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0">
+                        <button onclick="addToCart('Iced Hazelnut Macchiato', 5.00, 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=600&auto=format&fit=crop')" class="w-full py-2.5 rounded-xl border border-brand-gold/40 text-brand-gold hover:bg-brand-gold hover:text-brand-black font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR SPECIALITY & LIFE IS BETTER BANNER WITH VIDEO MODAL -->
+    <section class="py-24 relative overflow-hidden bg-gradient-to-b from-brand-black via-brand-brown/40 to-brand-black border-y border-brand-gold/20">
+        <!-- Background Image Accent -->
+        <div class="absolute inset-0 opacity-15">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=2000&auto=format&fit=crop" alt="Coffee beans texture" class="w-full h-full object-cover">
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-8">
+            <div class="inline-block px-4 py-1 rounded-full border border-brand-gold/30 bg-brand-black/60 text-brand-gold text-xs font-semibold tracking-widest uppercase">
+                Our Speciality Brews
+            </div>
+
+            <h2 class="font-serif text-3xl sm:text-6xl font-bold text-white leading-tight">
+                Life is Better <br>
+                <span class="gold-gradient-text">With Coffee & Desserts</span>
+            </h2>
+
+            <p class="text-gray-300 text-base sm:text-xl max-w-2xl mx-auto font-light leading-relaxed">
+                A perfect blend of taste, comfort, and luxury happiness. Watch how our master baristas carefully prepare your daily coffee experience.
+            </p>
+
+            <div class="pt-4 flex justify-center">
+                <button id="open-video-btn" class="group flex items-center gap-4 bg-brand-card/80 hover:bg-brand-card p-2 pr-6 rounded-full border border-brand-gold/40 hover:border-brand-gold transition-all shadow-gold-glow">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-r from-brand-gold to-brand-amber flex items-center justify-center text-brand-black text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-play ml-1"></i>
+                    </div>
+                    <span class="font-serif text-white font-semibold tracking-wider">Watch Our Story</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO MODAL -->
+    <div id="video-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-4xl rounded-2xl overflow-hidden relative border border-brand-gold/40 shadow-gold-glow-lg">
+            <button id="close-video" class="absolute top-4 right-4 text-white hover:text-brand-gold text-2xl z-20 w-10 h-10 rounded-full bg-black/60 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="aspect-video w-full">
+                <iframe id="video-iframe" class="w-full h-full" src="" title="Coffee Story Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPULAR DESSERTS CAROUSEL / GRID -->
+    <section class="py-20 bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+                <span class="text-brand-gold text-xs font-semibold tracking-widest uppercase">Decadent Sweets</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white">Popular <span class="gold-gradient-text">Desserts</span></h2>
+                <p class="text-gray-400 text-sm">Sweet moments, handcrafted daily with premium ingredients.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Dessert 1 -->
+                <div class="bg-brand-card rounded-2xl overflow-hidden border border-brand-gold/20 hover:border-brand-gold/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-gold-glow group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-brand-dark">
+                            <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=600&auto=format&fit=crop" alt="Tiramisu" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg font-bold text-white mb-1">Tiramisu</h3>
+                            <p class="text-gray-400 text-xs mb-3">Classic Italian espresso-soaked ladyfingers with whipped mascarpone.</p>
+                            <span class="text-brand-gold font-bold text-base">$6.00</span>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="addToCart('Tiramisu', 6.00, 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=600&auto=format&fit=crop')" class="w-full py-2 rounded-xl bg-brand-cardHover border border-brand-gold/30 hover:bg-brand-gold hover:text-brand-black text-brand-gold font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add Dessert</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dessert 2 -->
+                <div class="bg-brand-card rounded-2xl overflow-hidden border border-brand-gold/20 hover:border-brand-gold/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-gold-glow group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-brand-dark">
+                            <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=600&auto=format&fit=crop" alt="New York Cheesecake" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg font-bold text-white mb-1">New York Cheesecake</h3>
+                            <p class="text-gray-400 text-xs mb-3">Creamy rich cheesecake with graham cracker crust and berry glaze.</p>
+                            <span class="text-brand-gold font-bold text-base">$5.50</span>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="addToCart('New York Cheesecake', 5.50, 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=600&auto=format&fit=crop')" class="w-full py-2 rounded-xl bg-brand-cardHover border border-brand-gold/30 hover:bg-brand-gold hover:text-brand-black text-brand-gold font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add Dessert</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dessert 3 -->
+                <div class="bg-brand-card rounded-2xl overflow-hidden border border-brand-gold/20 hover:border-brand-gold/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-gold-glow group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-brand-dark">
+                            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop" alt="Chocolate Brownie" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg font-bold text-white mb-1">Chocolate Brownie</h3>
+                            <p class="text-gray-400 text-xs mb-3">Fudgy dark chocolate brownie packed with toasted walnuts.</p>
+                            <span class="text-brand-gold font-bold text-base">$5.00</span>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="addToCart('Chocolate Brownie', 5.00, 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop')" class="w-full py-2 rounded-xl bg-brand-cardHover border border-brand-gold/30 hover:bg-brand-gold hover:text-brand-black text-brand-gold font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add Dessert</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dessert 4 -->
+                <div class="bg-brand-card rounded-2xl overflow-hidden border border-brand-gold/20 hover:border-brand-gold/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-gold-glow group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-brand-dark">
+                            <img src="https://images.unsplash.com/photo-1586788680434-30d324b2d46f?q=80&w=600&auto=format&fit=crop" alt="Red Velvet Cake" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg font-bold text-white mb-1">Red Velvet Cake</h3>
+                            <p class="text-gray-400 text-xs mb-3">Velvety cocoa sponge layered with silky cream cheese frosting.</p>
+                            <span class="text-brand-gold font-bold text-base">$5.50</span>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="addToCart('Red Velvet Cake', 5.50, 'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?q=80&w=600&auto=format&fit=crop')" class="w-full py-2 rounded-xl bg-brand-cardHover border border-brand-gold/30 hover:bg-brand-gold hover:text-brand-black text-brand-gold font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add Dessert</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION ("Moments That Matter") -->
+    <section id="gallery" class="py-20 bg-brand-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-brand-gold text-xs font-semibold tracking-widest uppercase">Our Gallery</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white">Moments <span class="gold-gradient-text">That Matter</span></h2>
+                </div>
+                <p class="text-gray-400 text-sm mt-2 md:mt-0">Take a peek inside our cozy cafe atmosphere.</p>
+            </div>
+
+            <!-- Image Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="relative h-64 rounded-2xl overflow-hidden border border-brand-gold/20 group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1000&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=600&auto=format&fit=crop" alt="Latte Art" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i class="fa-solid fa-expand text-brand-gold text-2xl"></i>
+                    </div>
+                </div>
+
+                <div class="relative h-64 rounded-2xl overflow-hidden border border-brand-gold/20 group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1000&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=600&auto=format&fit=crop" alt="Coffee Pouring" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i class="fa-solid fa-expand text-brand-gold text-2xl"></i>
+                    </div>
+                </div>
+
+                <div class="relative h-64 rounded-2xl overflow-hidden border border-brand-gold/20 group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1000&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=600&auto=format&fit=crop" alt="Cafe Seating" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i class="fa-solid fa-expand text-brand-gold text-2xl"></i>
+                    </div>
+                </div>
+
+                <div class="relative h-64 rounded-2xl overflow-hidden border border-brand-gold/20 group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=1000&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=600&auto=format&fit=crop" alt="Fresh Pastries" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i class="fa-solid fa-expand text-brand-gold text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <button id="close-lightbox" class="absolute top-6 right-6 text-white hover:text-brand-gold text-3xl z-10">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="max-w-4xl max-h-[85vh] rounded-2xl overflow-hidden border border-brand-gold/40">
+            <img id="lightbox-img" src="" alt="Gallery Image" class="w-full h-full object-contain">
+        </div>
+    </div>
+
+    <!-- WHY CHOOSE US SECTION -->
+    <section id="why-us" class="py-20 bg-brand-dark border-t border-brand-gold/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-2">
+                <span class="text-brand-gold text-xs font-semibold tracking-widest uppercase">The Bliss Guarantee</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white">Why Choose <span class="gold-gradient-text">Bean & Bliss</span></h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <div class="glass-panel p-8 rounded-2xl border border-brand-gold/20 hover:border-brand-gold/60 transition-all text-center group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-brown/50 border border-brand-gold/30 flex items-center justify-center text-brand-gold text-2xl mb-6 group-hover:scale-110 transition-transform shadow-gold-glow">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2">Premium Ingredients</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">We source ethically harvested 100% Arabica beans and organic baking materials globally.</p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-2xl border border-brand-gold/20 hover:border-brand-gold/60 transition-all text-center group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-brown/50 border border-brand-gold/30 flex items-center justify-center text-brand-gold text-2xl mb-6 group-hover:scale-110 transition-transform shadow-gold-glow">
+                        <i class="fa-solid fa-user-ninja"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2">Skilled Baristas</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">Our certified coffee masters bring unmatched precision and latte art to every single cup.</p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-2xl border border-brand-gold/20 hover:border-brand-gold/60 transition-all text-center group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-brown/50 border border-brand-gold/30 flex items-center justify-center text-brand-gold text-2xl mb-6 group-hover:scale-110 transition-transform shadow-gold-glow">
+                        <i class="fa-solid fa-cloud-moon"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2">Cozy Ambience</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">Warm luxury lighting, comfortable lounge seating, and soft acoustic melodies await you.</p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-2xl border border-brand-gold/20 hover:border-brand-gold/60 transition-all text-center group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-brown/50 border border-brand-gold/30 flex items-center justify-center text-brand-gold text-2xl mb-6 group-hover:scale-110 transition-transform shadow-gold-glow">
+                        <i class="fa-solid fa-bread-slice"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2">Freshly Baked</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">All our cakes, pastries, and croissants are freshly baked every single morning.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE SLIDE-OVER CART DRAWER -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden transition-opacity duration-300">
+        <div id="cart-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-brand-dark border-l border-brand-gold/30 p-6 flex flex-col justify-between shadow-2xl transform translate-x-full transition-transform duration-300">
+            
+            <!-- Cart Header -->
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-brand-gold/20">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-bag-shopping text-brand-gold text-xl"></i>
+                        <h3 class="font-serif text-xl font-bold text-white">Your Cart</h3>
+                    </div>
+                    <button id="close-cart" class="text-gray-400 hover:text-brand-gold text-xl w-8 h-8 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Cart Items List -->
+                <div id="cart-items-container" class="py-4 space-y-4 max-h-[calc(100vh-280px)] overflow-y-auto">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Cart Footer -->
+            <div class="border-t border-brand-gold/20 pt-4 space-y-4">
+                <div class="flex justify-between items-center text-base font-semibold">
+                    <span class="text-gray-300">Total Price:</span>
+                    <span id="cart-total-price" class="text-brand-gold font-serif text-2xl">$11.00</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="clearCart()" class="py-3 rounded-xl border border-red-500/30 text-red-400 hover:bg-red-500/10 font-semibold text-xs uppercase tracking-wider transition-all">Clear Cart</button>
+                    <button onclick="checkout()" class="py-3 rounded-xl bg-gradient-to-r from-brand-gold to-brand-amber text-brand-black font-bold text-xs uppercase tracking-wider hover:shadow-gold-glow transition-all flex items-center justify-center gap-2">
+                        <span>Checkout</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- NEWSLETTER / JOIN CLUB SECTION -->
+    <section class="py-16 bg-gradient-to-r from-brand-black via-brand-brown/30 to-brand-black border-t border-brand-gold/15 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            <span class="text-brand-gold text-xs font-semibold tracking-widest uppercase">Stay Updated</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Join Our <span class="gold-gradient-text">Coffee Lover's Club</span></h2>
+            <p class="text-gray-300 text-sm max-w-xl mx-auto">Get exclusive offers, new arrival alerts, and special surprises straight to your inbox.</p>
+
+            <form id="newsletter-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                <input type="email" id="newsletter-email" required placeholder="Enter your email address..." class="flex-1 bg-brand-card/90 border border-brand-gold/30 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-brand-gold placeholder-gray-500">
+                <button type="submit" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-gold to-brand-amber text-brand-black font-bold text-xs uppercase tracking-wider hover:shadow-gold-glow transition-all whitespace-nowrap">
+                    Subscribe →
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="bg-brand-black pt-16 pb-8 border-t border-brand-gold/20 text-gray-400 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-brand-gold/10">
+                
+                <!-- Col 1: Brand -->
+                <div class="space-y-4">
+                    <a href="#" class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-gold to-brand-brown flex items-center justify-center text-brand-black text-lg shadow-gold-glow">
+                            <i class="fa-solid fa-mug-hot"></i>
+                        </div>
+                        <span class="font-serif text-xl font-bold text-white">Bean & Bliss</span>
+                    </a>
+                    <p class="text-gray-400 text-xs leading-relaxed">Crafting memorable coffee moments and luxury artisanal desserts for true connoisseurs.</p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h4 class="text-white font-serif text-sm font-bold mb-4 uppercase tracking-wider">Quick Links</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#home" class="hover:text-brand-gold transition-colors">Home</a></li>
+                        <li><a href="#menu" class="hover:text-brand-gold transition-colors">Our Menu</a></li>
+                        <li><a href="#about" class="hover:text-brand-gold transition-colors">About Us</a></li>
+                        <li><a href="#gallery" class="hover:text-brand-gold transition-colors">Gallery</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Details -->
+                <div>
+                    <h4 class="text-white font-serif text-sm font-bold mb-4 uppercase tracking-wider">Contact Us</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-brand-gold"></i>
+                            <span>+92 300 1234567</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-brand-gold"></i>
+                            <span>hello@beanandbliss.com</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-brand-gold mt-0.5"></i>
+                            <span>Faisalabad, Punjab, Pakistan</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Socials -->
+                <div>
+                    <h4 class="text-white font-serif text-sm font-bold mb-4 uppercase tracking-wider">Follow Us</h4>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-9 h-9 rounded-full bg-brand-card border border-brand-gold/20 flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-brand-black transition-all">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-brand-card border border-brand-gold/20 flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-brand-black transition-all">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-brand-card border border-brand-gold/20 flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-brand-black transition-all">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-brand-card border border-brand-gold/20 flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-brand-black transition-all">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-gray-500 text-[11px] gap-4">
+                <p>© 2026 Bean & Bliss. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-brand-gold transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-brand-gold transition-colors">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        // Default initial cart state matching specified pre-populated items
+        let cart = [
+            { id: 1, name: "Cappuccino", price: 4.50, qty: 1, img: "https://images.unsplash.com/photo-1534778101976-62847782c213?q=80&w=600&auto=format&fit=crop" },
+            { id: 2, name: "Chocolate Lava Cake", price: 6.50, qty: 1, img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop" }
+        ];
+
+        // Menu database for Search
+        const menuDatabase = [
+            { name: "Cappuccino", price: 4.50, type: "coffee", img: "https://images.unsplash.com/photo-1534778101976-62847782c213?q=80&w=600&auto=format&fit=crop" },
+            { name: "Latte", price: 4.00, type: "coffee", img: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?q=80&w=600&auto=format&fit=crop" },
+            { name: "Chocolate Lava Cake", price: 6.50, type: "dessert", img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop" },
+            { name: "Caramel Frappé", price: 5.50, type: "coffee", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=600&auto=format&fit=crop" },
+            { name: "Espresso Supreme", price: 3.50, type: "coffee", img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?q=80&w=600&auto=format&fit=crop" },
+            { name: "Iced Hazelnut Macchiato", price: 5.00, type: "coffee", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=600&auto=format&fit=crop" },
+            { name: "Tiramisu", price: 6.00, type: "dessert", img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=600&auto=format&fit=crop" },
+            { name: "New York Cheesecake", price: 5.50, type: "dessert", img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=600&auto=format&fit=crop" },
+            { name: "Chocolate Brownie", price: 5.00, type: "dessert", img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop" },
+            { name: "Red Velvet Cake", price: 5.50, type: "dessert", img: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?q=80&w=600&auto=format&fit=crop" }
+        ];
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Search Modal Controls
+        const searchModal = document.getElementById('search-modal');
+        document.getElementById('search-btn').addEventListener('click', () => {
+            searchModal.classList.remove('hidden');
+            document.getElementById('search-input').focus();
+        });
+        document.getElementById('close-search').addEventListener('click', () => {
+            searchModal.classList.add('hidden');
+        });
+
+        // Search Input Handling
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase().trim();
+            const resultsContainer = document.getElementById('search-results');
+            resultsContainer.innerHTML = '';
+
+            if (term === '') {
+                resultsContainer.innerHTML = '<p class="text-gray-400 text-sm py-4 text-center">Start typing to search delicious coffee brews and desserts...</p>';
+                return;
+            }
+
+            const matches = menuDatabase.filter(item => item.name.toLowerCase().includes(term));
+            
+            if (matches.length === 0) {
+                resultsContainer.innerHTML = '<p class="text-gray-400 text-sm py-4 text-center">No items found matching your query.</p>';
+            } else {
+                matches.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between p-2 hover:bg-brand-card rounded-xl transition-all cursor-pointer';
+                    row.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <img src="${item.img}" class="w-10 h-10 rounded-lg object-cover">
+                            <div>
+                                <div class="text-white text-sm font-serif font-bold">${item.name}</div>
+                                <div class="text-brand-gold text-xs font-semibold">$${item.price.toFixed(2)}</div>
+                            </div>
+                        </div>
+                        <button onclick="addToCart('${item.name}', ${item.price}, '${item.img}'); searchModal.classList.add('hidden');" class="px-3 py-1 bg-brand-gold text-brand-black font-bold text-xs rounded-lg hover:bg-brand-amber">Add</button>
+                    `;
+                    resultsContainer.appendChild(row);
+                });
+            }
+        });
+
+        // Cart Drawer Controls
+        const cartDrawerOverlay = document.getElementById('cart-drawer-overlay');
+        const cartDrawer = document.getElementById('cart-drawer');
+
+        function toggleCart() {
+            if (cartDrawerOverlay.classList.contains('hidden')) {
+                cartDrawerOverlay.classList.remove('hidden');
+                setTimeout(() => {
+                    cartDrawer.classList.remove('translate-x-full');
+                }, 10);
+            } else {
+                cartDrawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    cartDrawerOverlay.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        document.getElementById('cart-btn').addEventListener('click', toggleCart);
+        document.getElementById('close-cart').addEventListener('click', toggleCart);
+
+        // Render Cart Items
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const cartCountBadge = document.getElementById('cart-count');
+            const cartTotalPrice = document.getElementById('cart-total-price');
+
+            container.innerHTML = '';
+
+            let totalQty = 0;
+            let totalPrice = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <i class="fa-solid fa-bag-shopping text-gray-600 text-4xl"></i>
+                        <p class="text-gray-400 text-sm">Your cart is currently empty.</p>
+                    </div>
+                `;
+            } else {
+                cart.forEach((item, index) => {
+                    totalQty += item.qty;
+                    totalPrice += item.price * item.qty;
+
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'glass-panel p-3.5 rounded-xl border border-brand-gold/20 flex items-center gap-3 justify-between';
+                    itemEl.innerHTML = `
+                        <img src="${item.img}" class="w-14 h-14 rounded-lg object-cover border border-brand-gold/20">
+                        <div class="flex-1">
+                            <h4 class="text-white text-sm font-serif font-bold">${item.name}</h4>
+                            <div class="text-brand-gold text-xs font-semibold">$${(item.price * item.qty).toFixed(2)}</div>
+                            <div class="flex items-center gap-2 mt-1">
+                                <button onclick="changeQty(${index}, -1)" class="w-5 h-5 rounded bg-brand-card hover:bg-brand-cardHover border border-brand-gold/30 text-white text-xs flex items-center justify-center">-</button>
+                                <span class="text-xs text-white px-1">${item.qty}</span>
+                                <button onclick="changeQty(${index}, 1)" class="w-5 h-5 rounded bg-brand-card hover:bg-brand-cardHover border border-brand-gold/30 text-white text-xs flex items-center justify-center">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-red-400 hover:text-red-300 p-2 text-sm" title="Remove item">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    `;
+                    container.appendChild(itemEl);
+                });
+            }
+
+            cartCountBadge.textContent = totalQty;
+            cartTotalPrice.textContent = `$${totalPrice.toFixed(2)}`;
+        }
+
+        function addToCart(name, price, img) {
+            const existing = cart.find(i => i.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: Date.now(), name, price, qty: 1, img });
+            }
+            updateCartUI();
+            toggleCart();
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            alert('Thank you for your order! Your delicious Bean & Bliss items are being prepared.');
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        // Menu Tab Filtering
+        function filterMenu(category) {
+            const tabs = document.querySelectorAll('.menu-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-brand-gold', 'text-brand-black');
+                tab.classList.add('text-gray-300');
+            });
+            event.target.classList.add('bg-brand-gold', 'text-brand-black');
+            event.target.classList.remove('text-gray-300');
+
+            const products = document.querySelectorAll('.product-card');
+            products.forEach(card => {
+                if (category === 'all') {
+                    card.classList.remove('hidden');
+                } else if (card.classList.contains(category)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Gallery Lightbox Controls
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightboxModal.classList.remove('hidden');
+        }
+
+        document.getElementById('close-lightbox').addEventListener('click', () => {
+            lightboxModal.classList.add('hidden');
+        });
+
+        // Video Modal Controls
+        const videoModal = document.getElementById('video-modal');
+        const videoIframe = document.getElementById('video-iframe');
+
+        document.getElementById('open-video-btn').addEventListener('click', () => {
+            videoIframe.src = "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1";
+            videoModal.classList.remove('hidden');
+        });
+
+        document.getElementById('hero-story-btn').addEventListener('click', () => {
+            videoIframe.src = "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1";
+            videoModal.classList.remove('hidden');
+        });
+
+        document.getElementById('close-video').addEventListener('click', () => {
+            videoIframe.src = "";
+            videoModal.classList.add('hidden');
+        });
+
+        // Newsletter Submit Interaction
+        document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('newsletter-email').value;
+            alert(`Thank you for subscribing to Bean & Bliss Club with ${email}! Check your inbox for special perks.`);
+            document.getElementById('newsletter-email').value = '';
+        });
+
+        // Initial UI Render
+        updateCartUI();
+    </script>
+</body>
+</html>
